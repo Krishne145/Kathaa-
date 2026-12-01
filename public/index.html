@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kathaa — Your story begins with your voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Ornamental Manuscript Top Strip -->
+    <div class="ornament-bar" aria-hidden="true"></div>
+
+    <header class="top-header">
+      <div class="brand-row">
+        <button id="homeLogoBtn" class="brand-button" type="button" aria-label="Kathaa home">
+          <span class="brand-mark" aria-hidden="true">क</span>
+          <span class="brand-text">
+            <span class="brand-name">Kathaa</span>
+            <span class="brand-tagline">Your story begins with your voice.</span>
+          </span>
+        </button>
+
+        <div class="header-actions">
+          <span id="modeBadge" class="mode-badge mode-badge--checking" role="status">
+            Checking connection…
+          </span>
+          <button
+            id="memoryDrawerToggle"
+            class="memory-toggle-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="memoryPanel"
+          >
+            Story Memory (<span id="memoryCountBadge">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="demoNoticeBanner" class="demo-banner hidden" role="region" aria-label="Scripted demo notice">
+        <strong>Scripted demo</strong> — Using a fixed example script because live AI is not connected. This is not live AI.
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- Primary Single-Focus Stage -->
+      <section class="story-stage" aria-live="polite">
+        <div id="stageContent" class="stage-card">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <footer class="stage-footer">
+          <p class="footer-note">
+            Dictate using your voice-to-text tool into any focused text box, or type. Buttons require a click or tap (not fully hands-free).
+          </p>
+          <p class="footer-note" id="aiPrivacyNote">
+            When Live AI is active, your story text is sent to the AI service to ask questions and shape your draft.
+          </p>
+        </footer>
+      </section>
+
+      <!-- Editable Story Memory Panel -->
+      <aside id="memoryPanel" class="memory-panel" aria-label="Story Memory">
+        <div class="memory-panel-header">
+          <div>
+            <h2>Story Memory</h2>
+            <p class="memory-subtitle">Only confirmed facts are saved here.</p>
+          </div>
+          <button id="closeMemoryBtn" class="icon-close-btn" type="button" aria-label="Close Story Memory">
+            ✕
+          </button>
+        </div>
+
+        <div id="memoryDraftFlag" class="memory-flag hidden" role="status">
+          <strong>Draft needs review:</strong> Story Memory changed after your draft was created.
+          <button id="flagRefreshDraftBtn" class="btn btn-secondary btn-sm" type="button">
+            Propose updated draft
+          </button>
+        </div>
+
+        <div id="memoryListContainer" class="memory-sections">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Mobile backdrop for Story Memory drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
